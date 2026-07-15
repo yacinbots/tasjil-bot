@@ -1,0 +1,19 @@
+[Unit]
+Description=Tasjil Bot Background Worker #%i
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+# غيّر المسار ليطابق مكان رفعك للملفات فعلياً على السيرفر
+WorkingDirectory=/var/www/tasjil-bot
+ExecStart=/usr/bin/php /var/www/tasjil-bot/worker.php
+Restart=always
+RestartSec=2
+
+# حدود بسيطة لحماية السيرفر (اختياري، عدّل حسب حاجتك)
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
